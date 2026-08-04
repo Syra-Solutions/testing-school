@@ -12,6 +12,8 @@ type Listener = () => void;
 // external, non-reactive source (localStorage) without a mount effect --
 // the server snapshot and the pre-hydration client snapshot are both the
 // empty array below, so there is never an SSR/client markup mismatch.
+const EMPTY_TODOS: Todo[] = [];
+
 let snapshot: Todo[] = [];
 let hydrated = false;
 const listeners = new Set<Listener>();
@@ -47,7 +49,7 @@ function getSnapshot(): Todo[] {
 }
 
 function getServerSnapshot(): Todo[] {
-  return [];
+  return EMPTY_TODOS;
 }
 
 export function useTodos() {
