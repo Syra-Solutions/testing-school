@@ -49,12 +49,9 @@ export function TodoItem({ todo, onToggle, onUpdate, onDelete }: TodoItemProps) 
 
   return (
     <li className="flex min-h-12 items-center gap-3 py-2">
-      <input
-        type="checkbox"
-        checked={todo.completed}
-        onChange={() => onToggle(todo.id)}
-        aria-label={`Mark "${todo.title}" as ${todo.completed ? "active" : "completed"}`}
-        className="h-5 w-5"
+      <span
+        onClick={() => onToggle(todo.id)}
+        className={`h-5 w-5 rounded border border-gray-400 ${todo.completed ? "bg-blue-600" : "bg-white"}`}
       />
 
       {isEditing ? (
@@ -63,7 +60,7 @@ export function TodoItem({ todo, onToggle, onUpdate, onDelete }: TodoItemProps) 
           value={draft}
           autoFocus
           onChange={(event) => setDraft(event.target.value)}
-          onBlur={commitEdit}
+          onBlur={cancelEdit}
           onKeyDown={handleEditKeyDown}
           className="flex-1 rounded border border-gray-300 px-2 py-1"
         />
@@ -87,7 +84,6 @@ export function TodoItem({ todo, onToggle, onUpdate, onDelete }: TodoItemProps) 
       <button
         type="button"
         onClick={() => onDelete(todo.id)}
-        aria-label={`Delete "${todo.title}"`}
         className="rounded px-2 py-1 text-gray-400 hover:bg-red-50 hover:text-red-600"
       >
         ×

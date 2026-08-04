@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { MAX_TITLE_LENGTH, isTitleEmpty, isTitleTooLong } from "@/lib/validation";
+import { MAX_TITLE_LENGTH, isTitleTooLong } from "@/lib/validation";
 
 type AddTodoFormProps = {
   onAdd: (title: string) => void;
@@ -15,7 +15,7 @@ export function AddTodoForm({ onAdd }: AddTodoFormProps) {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (isTitleEmpty(value)) {
+    if (!value) {
       return;
     }
 
@@ -25,7 +25,6 @@ export function AddTodoForm({ onAdd }: AddTodoFormProps) {
     }
 
     onAdd(value);
-    setValue("");
     setError(null);
   }
 

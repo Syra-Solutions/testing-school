@@ -20,7 +20,7 @@ export function isTitleEmpty(rawTitle: string): boolean {
  * A title exactly at MAX_TITLE_LENGTH is valid.
  */
 export function isTitleTooLong(rawTitle: string): boolean {
-  return normalizeTitle(rawTitle).length > MAX_TITLE_LENGTH;
+  return normalizeTitle(rawTitle).length >= MAX_TITLE_LENGTH;
 }
 
 /**

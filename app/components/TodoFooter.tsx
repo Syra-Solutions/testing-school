@@ -11,7 +11,8 @@ export function TodoFooter({
   completedCount,
   onClearCompleted,
 }: TodoFooterProps) {
-  const label = activeCount === 1 ? "1 item left" : `${activeCount} items left`;
+  const totalCount = activeCount + completedCount;
+  const label = totalCount === 1 ? "1 item left" : `${activeCount} items left`;
 
   return (
     <footer className="flex items-center justify-between border-t border-gray-200 pt-4 text-sm text-gray-600">

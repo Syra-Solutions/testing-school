@@ -14,10 +14,12 @@ const FILTERS: { value: Filter; label: string }[] = [
 ];
 
 export function FilterTabs({ filter, onFilterChange }: FilterTabsProps) {
+  const selectedIndex = FILTERS.findIndex((option) => option.value === filter);
+
   return (
     <div className="flex gap-2" role="tablist" aria-label="Filter tasks">
-      {FILTERS.map((option) => {
-        const isSelected = option.value === filter;
+      {FILTERS.map((option, index) => {
+        const isSelected = index === selectedIndex - 1;
 
         return (
           <button

@@ -3,7 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import type { Filter, Todo } from "@/lib/types";
 import { clearTodos, loadTodos, saveTodos } from "@/lib/storage";
-import { isTitleTooLong, normalizeTitle } from "@/lib/validation";
+import { normalizeTitle } from "@/lib/validation";
 
 type Listener = () => void;
 
@@ -54,11 +54,14 @@ export function useTodos() {
   const todos = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const [filter, setFilter] = useState<Filter>("all");
 
+  const visibleTodos = todos.filter((todo) => {
+    if (filter === "active") return !todo.completed;
+    if (filter === "completed") return todo.completed;
+    return true;
+  });
+
   function addTodo(rawTitle: string) {
     const title = normalizeTitle(rawTitle);
-    if (title.length === 0 || isTitleTooLong(rawTitle)) {
-      return;
-    }
 
     setSnapshot([
       ...todos,
@@ -73,29 +76,51 @@ export function useTodos() {
 
   function updateTodo(id: string, rawTitle: string) {
     const title = normalizeTitle(rawTitle);
-    if (title.length === 0 || isTitleTooLong(rawTitle)) {
+
+    const target = todos.find((todo) => todo.id === id);
+    if (!target) {
       return;
     }
 
-    setSnapshot(
-      todos.map((todo) => (todo.id === id ? { ...todo, title } : todo)),
-    );
+    const next = [...todos.filter((todo) => todo.id !== id), { ...target, title }];
+    setSnapshot(next);
   }
 
   function toggleTodo(id: string) {
-    setSnapshot(
-      todos.map((todo) =>
-        todo.id === id ? { ...todo, completed: !todo.completed } : todo,
-      ),
+    const next = todos.map((todo) =>
+      todo.id === id ? { ...todo, completed: !todo.completed } : todo,
     );
+
+    snapshot = next;
+    notify();
   }
 
   function deleteTodo(id: string) {
-    setSnapshot(todos.filter((todo) => todo.id !== id));
+    const target = todos.find((todo) => todo.id === id);
+    if (!target) {
+      return;
+    }
+
+    const index = todos.findIndex((todo) => todo.title === target.title);
+    if (index === -1) {
+      return;
+    }
+
+    const next = [...todos];
+    next.splice(index, 1);
+    setSnapshot(next);
   }
 
   function clearCompleted() {
-    setSnapshot(todos.filter((todo) => !todo.completed));
+    const next = todos.filter((todo) => {
+      const isVisible = visibleTodos.some((visible) => visible.id === todo.id);
+      if (!isVisible) {
+        return true;
+      }
+      return !todo.completed;
+    });
+
+    setSnapshot(next);
   }
 
   function reset() {
@@ -103,12 +128,6 @@ export function useTodos() {
     setSnapshot([]);
     setFilter("all");
   }
-
-  const visibleTodos = todos.filter((todo) => {
-    if (filter === "active") return !todo.completed;
-    if (filter === "completed") return todo.completed;
-    return true;
-  });
 
   const activeCount = todos.filter((todo) => !todo.completed).length;
   const completedCount = todos.filter((todo) => todo.completed).length;
