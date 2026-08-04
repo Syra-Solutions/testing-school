@@ -12,11 +12,16 @@ technique choice.
 
 ## Getting Started
 
-Install dependencies and start the dev server:
+Don't have Node.js installed yet? See [`SETUP.md`](./SETUP.md) for a
+from-zero walkthrough (installing Node.js, getting the project files, and
+running it), organized by operating system.
+
+If you already have Node.js 20.9.0+ installed, install dependencies and
+start the dev server:
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
@@ -125,7 +130,7 @@ lib/
 ## Scripts
 
 ```bash
-npm run dev      # start the dev server
-npm run lint     # run ESLint
-npm run build    # production build + typecheck
+pnpm dev      # start the dev server
+pnpm lint     # run ESLint
+pnpm build    # production build + typecheck
 ```
