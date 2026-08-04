@@ -16,8 +16,7 @@ export function isTitleEmpty(rawTitle: string): boolean {
 }
 
 /**
- * True when the trimmed title exceeds MAX_TITLE_LENGTH.
- * A title exactly at MAX_TITLE_LENGTH is valid.
+ * True when the trimmed title exceeds the allowed length.
  */
 export function isTitleTooLong(rawTitle: string): boolean {
   return normalizeTitle(rawTitle).length >= MAX_TITLE_LENGTH;
